@@ -1,0 +1,8 @@
+body { font-family: Arial, sans-serif; background:#f6f7fb; margin:0; }
+.wrap { max-width: 900px; margin: 30px auto; padding: 16px; }
+h1 { margin: 0 0 16px; }
+.chatbox { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px; height: 60vh; overflow:auto; }
+.line { margin: 8px 0; }
+.form { display:flex; gap:10px; margin-top: 12px; }
+#msg { flex:1; padding: 10px; border-radius: 10px; border:1px solid #ccc; }
+button { padding: 10px 16px; border-radius: 10px; border:0; cursor:pointer; }

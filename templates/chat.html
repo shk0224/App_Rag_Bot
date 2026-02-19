@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>App Catalog RAG Chatbot</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>App Catalog RAG Chatbot</h1>
+
+    <div id="chatbox" class="chatbox"></div>
+
+    <form id="form" class="form">
+      <input id="msg" name="msg" placeholder="Ask a question (e.g., Who is the owner of APP-0001?)" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("form");
+    const msg = document.getElementById("msg");
+    const chatbox = document.getElementById("chatbox");
+
+    function addLine(who, text) {
+      const div = document.createElement("div");
+      div.className = "line";
+      div.innerHTML = `<b>${who}:</b> ${text}`;
+      chatbox.appendChild(div);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = msg.value.trim();
+      if (!text) return;
+
+      addLine("You", text);
+      msg.value = "";
+
+      const fd = new FormData();
+      fd.append("msg", text);
+
+      const res = await fetch("/get", { method: "POST", body: fd });
+      const ans = await res.text();
+
+      addLine("Bot", ans);
+    });
+  </script>
+</body>
+</html>
